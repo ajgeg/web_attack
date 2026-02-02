@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <title>反序列化攻击测试</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+        }
+        form {
+            margin-bottom: 20px;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        input[type="text"] {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        textarea {
+            width: 100%;
+            height: 100px;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            box-sizing: border-box;
+            font-family: monospace;
+        }
+        .payloads {
+            margin: 10px 0;
+        }
+        .payloads button {
+            margin: 5px;
+            padding: 5px 10px;
+            background-color: #f0f0f0;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .payloads button:hover {
+            background-color: #e0e0e0;
+        }
+        input[type="submit"] {
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        input[type="submit"]:hover {
+            background-color: #45a049;
+        }
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #f9f9f9;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        .guide {
+            margin-top: 30px;
+            padding: 15px;
+            background-color: #e8f4f8;
+            border: 1px solid #b3d9e6;
+            border-radius: 4px;
+        }
+        .guide h3 {
+            color: #006699;
+        }
+        .back-link {
+            margin-top: 20px;
+            text-align: center;
+        }
+        .back-link a {
+            color: #333;
+            text-decoration: none;
+            padding: 5px 10px;
+            background-color: #f0f0f0;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        .back-link a:hover {
+            background-color: #e0e0e0;
+        }
+        .python-code {
+            margin: 10px 0;
+            padding: 10px;
+            background-color: #f5f5f5;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-family: monospace;
+            white-space: pre-wrap;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>反序列化攻击测试</h1>
+        
+        <form action="/vuln.php" method="get">
+            <div class="form-group">
+                <label for="data">Base64编码的序列化数据:</label>
+                <input type="text" id="data" name="data" placeholder="输入Base64编码的序列化数据">
+            </div>
+            
+            <div class="payloads">
+                <h3>常用反序列化Payload:</h3>
+                <button type="button" onclick="showPythonCommand()">生成命令执行Payload</button>
+                <script>
+                function showPythonCommand() {
+                    alert('请使用Python生成恶意序列化数据，例如:\n\npython -c "import pickle, base64; print(base64.b64encode(pickle.dumps({\'__reduce__\': (eval, (\'__import__(\'os\').system(\'whoami\')\',)}))).decode())"');
+                }
+                </script>
+                <button type="button" onclick="alert('生成Base64编码的序列化数据后，粘贴到输入框中进行测试')">使用说明</button>
+            </div>
+            
+            <input type="submit" value="测试反序列化攻击">
+        </form>
+        
+        <div class="guide">
+            <h3>测试指南</h3>
+            <p><strong>攻击原理:</strong> 反序列化攻击是通过构造恶意的序列化数据，当应用程序反序列化这些数据时执行非预期的代码。</p>
+            <p><strong>测试步骤:</strong></p>
+            <ol>
+                <li>使用Python生成恶意序列化数据，例如：</li>
+                <div class="python-code">python -c "import pickle, base64; print(base64.b64encode(pickle.dumps({'__reduce__': (eval, ('__import__('os').system('whoami')',)}))).decode())"</div>
+                <li>将生成的Base64编码数据粘贴到输入框中</li>
+                <li>点击测试按钮，观察是否执行了预期的命令</li>
+            </ol>
+            <p><strong>防御方法:</strong></p>
+            <ul>
+                <li>避免使用pickle等不安全的序列化库</li>
+                <li>使用JSON等安全的序列化格式</li>
+                <li>对序列化数据进行签名和验证</li>
+                <li>限制反序列化的对象类型</li>
+            </ul>
+        </div>
+        
+        <div class="back-link">
+            <a href="/admin">返回管理后台</a>
+        </div>
+    </div>
+</body>
+</html>

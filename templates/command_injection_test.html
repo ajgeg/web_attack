@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <title>命令注入攻击测试</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+        }
+        form {
+            margin-bottom: 20px;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        input[type="text"] {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        .payloads {
+            margin: 10px 0;
+        }
+        .payloads button {
+            margin: 5px;
+            padding: 5px 10px;
+            background-color: #f0f0f0;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .payloads button:hover {
+            background-color: #e0e0e0;
+        }
+        input[type="submit"] {
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        input[type="submit"]:hover {
+            background-color: #45a049;
+        }
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #f9f9f9;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        .guide {
+            margin-top: 30px;
+            padding: 15px;
+            background-color: #e8f4f8;
+            border: 1px solid #b3d9e6;
+            border-radius: 4px;
+        }
+        .guide h3 {
+            color: #006699;
+        }
+        .back-link {
+            margin-top: 20px;
+            text-align: center;
+        }
+        .back-link a {
+            color: #333;
+            text-decoration: none;
+            padding: 5px 10px;
+            background-color: #f0f0f0;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        .back-link a:hover {
+            background-color: #e0e0e0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>命令注入攻击测试</h1>
+        
+        <form action="/command_injection" method="get">
+            <div class="form-group">
+                <label for="file">文件名:</label>
+                <input type="text" id="file" name="file" value="test.txt" placeholder="输入文件名">
+            </div>
+            
+            <div class="payloads">
+                <h3>常用命令注入Payload:</h3>
+                <button type="button" onclick="document.getElementById('file').value='test.txt; dir'">执行dir命令</button>
+                <button type="button" onclick="document.getElementById('file').value='test.txt | whoami'">查看当前用户</button>
+                <button type="button" onclick="document.getElementById('file').value='test.txt; ipconfig'">查看IP配置</button>
+                <button type="button" onclick="document.getElementById('file').value='test.txt; echo test > test.txt'">写入文件</button>
+            </div>
+            
+            <input type="submit" value="测试命令注入">
+        </form>
+        
+        <div class="guide">
+            <h3>测试指南</h3>
+            <p><strong>攻击原理:</strong> 命令注入是通过在用户输入中插入恶意命令，使应用程序执行非预期的系统命令。</p>
+            <p><strong>测试步骤:</strong></p>
+            <ol>
+                <li>在文件名输入框中输入正常的文件名（如test.txt），点击测试按钮</li>
+                <li>尝试使用常用的命令注入payload，观察是否执行了额外的命令</li>
+                <li>分析返回结果，确认命令注入是否成功</li>
+            </ol>
+            <p><strong>防御方法:</strong></p>
+            <ul>
+                <li>避免使用shell=True执行命令</li>
+                <li>使用参数化命令执行</li>
+                <li>对用户输入进行严格验证和过滤</li>
+                <li>使用白名单限制允许的命令和参数</li>
+            </ul>
+        </div>
+        
+        <div class="back-link">
+            <a href="/admin">返回管理后台</a>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <title>拒绝服务攻击测试</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+        }
+        form {
+            margin-bottom: 20px;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        input[type="number"] {
+            width: 100px;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        input[type="range"] {
+            width: 100%;
+            margin: 10px 0;
+        }
+        .slider-container {
+            margin: 20px 0;
+        }
+        .slider-value {
+            display: inline-block;
+            width: 60px;
+            text-align: right;
+        }
+        .payloads {
+            margin: 10px 0;
+        }
+        .payloads button {
+            margin: 5px;
+            padding: 5px 10px;
+            background-color: #f0f0f0;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .payloads button:hover {
+            background-color: #e0e0e0;
+        }
+        input[type="submit"] {
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        input[type="submit"]:hover {
+            background-color: #45a049;
+        }
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #f9f9f9;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        .guide {
+            margin-top: 30px;
+            padding: 15px;
+            background-color: #e8f4f8;
+            border: 1px solid #b3d9e6;
+            border-radius: 4px;
+        }
+        .guide h3 {
+            color: #006699;
+        }
+        .back-link {
+            margin-top: 20px;
+            text-align: center;
+        }
+        .back-link a {
+            color: #333;
+            text-decoration: none;
+            padding: 5px 10px;
+            background-color: #f0f0f0;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        .back-link a:hover {
+            background-color: #e0e0e0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>拒绝服务攻击测试</h1>
+        
+        <form action="/dos" method="get">
+            <div class="form-group">
+                <label for="size">内存使用量 (MB):</label>
+                <div class="slider-container">
+                    <input type="range" id="size" name="size" min="1" max="500" value="10" oninput="document.getElementById('size-value').textContent = this.value">
+                    <span class="slider-value" id="size-value">10</span> MB
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label for="loop">CPU循环次数:</label>
+                <div class="slider-container">
+                    <input type="range" id="loop" name="loop" min="100" max="1000000" value="1000" step="100" oninput="document.getElementById('loop-value').textContent = this.value">
+                    <span class="slider-value" id="loop-value">1000</span>
+                </div>
+            </div>
+            
+            <div class="payloads">
+                <h3>预设测试:</h3>
+                <button type="button" onclick="document.getElementById('size').value='50'; document.getElementById('size-value').textContent='50'; document.getElementById('loop').value='10000'; document.getElementById('loop-value').textContent='10000'">轻度测试</button>
+                <button type="button" onclick="document.getElementById('size').value='200'; document.getElementById('size-value').textContent='200'; document.getElementById('loop').value='100000'; document.getElementById('loop-value').textContent='100000'">中度测试</button>
+                <button type="button" onclick="document.getElementById('size').value='500'; document.getElementById('size-value').textContent='500'; document.getElementById('loop').value='1000000'; document.getElementById('loop-value').textContent='1000000'">重度测试</button>
+            </div>
+            
+            <input type="submit" value="测试拒绝服务攻击">
+        </form>
+        
+        <div class="guide">
+            <h3>测试指南</h3>
+            <p><strong>攻击原理:</strong> 拒绝服务攻击是通过消耗目标系统的资源（如内存、CPU），使其无法正常提供服务。</p>
+            <p><strong>测试步骤:</strong></p>
+            <ol>
+                <li>调整内存使用量和CPU循环次数的滑块</li>
+                <li>点击测试按钮，观察系统响应时间</li>
+                <li>注意：过度测试可能导致系统崩溃，请谨慎使用</li>
+            </ol>
+            <p><strong>防御方法:</strong></p>
+            <ul>
+                <li>实施资源限制和监控</li>
+                <li>使用CDN和负载均衡</li>
+                <li>实施请求速率限制</li>
+                <li>优化代码，减少资源消耗</li>
+            </ul>
+        </div>
+        
+        <div class="back-link">
+            <a href="/admin">返回管理后台</a>
+        </div>
+    </div>
+</body>
+</html>

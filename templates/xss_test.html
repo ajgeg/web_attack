@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <title>XSS注入攻击测试</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+        }
+        form {
+            margin-bottom: 20px;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        input[type="text"] {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        .payloads {
+            margin: 10px 0;
+        }
+        .payloads button {
+            margin: 5px;
+            padding: 5px 10px;
+            background-color: #f0f0f0;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .payloads button:hover {
+            background-color: #e0e0e0;
+        }
+        input[type="submit"] {
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        input[type="submit"]:hover {
+            background-color: #45a049;
+        }
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #f9f9f9;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        .guide {
+            margin-top: 30px;
+            padding: 15px;
+            background-color: #e8f4f8;
+            border: 1px solid #b3d9e6;
+            border-radius: 4px;
+        }
+        .guide h3 {
+            color: #006699;
+        }
+        .back-link {
+            margin-top: 20px;
+            text-align: center;
+        }
+        .back-link a {
+            color: #333;
+            text-decoration: none;
+            padding: 5px 10px;
+            background-color: #f0f0f0;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        .back-link a:hover {
+            background-color: #e0e0e0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>XSS注入攻击测试</h1>
+        
+        <form action="/xss" method="get">
+            <div class="form-group">
+                <label for="input">输入内容:</label>
+                <input type="text" id="input" name="input" value="Hello World" placeholder="输入测试内容">
+            </div>
+            
+            <div class="payloads">
+                <h3>常用XSS Payload:</h3>
+                <button type="button" onclick="document.getElementById('input').value='<script>alert(\'XSS\')</script>'">基础脚本</button>
+                <button type="button" onclick="document.getElementById('input').value='<img src=x onerror=alert(\'XSS\')>'">图片事件</button>
+                <button type="button" onclick="document.getElementById('input').value='<a href=javascript:alert(\'XSS\')>点击我</a>'">链接事件</button>
+                <button type="button" onclick="document.getElementById('input').value='<div onmouseover=alert(\'XSS\')>鼠标悬停</div>'">鼠标事件</button>
+            </div>
+            
+            <input type="submit" value="测试XSS注入">
+        </form>
+        
+        <div class="guide">
+            <h3>测试指南</h3>
+            <p><strong>攻击原理:</strong> XSS（跨站脚本）是通过在网页中注入恶意脚本，当用户浏览页面时执行。</p>
+            <p><strong>测试步骤:</strong></p>
+            <ol>
+                <li>在输入框中输入正常文本，点击测试按钮</li>
+                <li>尝试使用常用的XSS payload，观察是否弹出警告框</li>
+                <li>分析返回结果，确认XSS注入是否成功</li>
+            </ol>
+            <p><strong>防御方法:</strong></p>
+            <ul>
+                <li>对用户输入进行HTML转义</li>
+                <li>使用内容安全策略（CSP）</li>
+                <li>实施输入验证和过滤</li>
+                <li>使用HTTP Only Cookie</li>
+            </ul>
+        </div>
+        
+        <div class="back-link">
+            <a href="/admin">返回管理后台</a>
+        </div>
+    </div>
+</body>
+</html>
